@@ -1,0 +1,141 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+body{
+font-family: Arial;
+background:#f2f2f2;
+height:100vh;
+margin:0;
+/* flex fallback */
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:20px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+video{
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+button{
+margin:10px;
+padding:10px 20px;
+font-size:16px;
+cursor:pointer;
+background:#28a745;
+color:#fff;
+border:none;
+border-radius:5px;
+transition:background .3s;
+}
+
+button:hover{
+    background:#218838;
+}
+
+/* override color for send button */
+#sendBtn{
+    background:#007BFF;
+}
+#sendBtn:hover{
+    background:#0056b3;
+}
+/* flex row for buttons */
+.button-row{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:10px;
+}
+</style>
+<body>
+    <div class="container">
+
+<h2>🎥 30 Second Video Recorder</h2>
+
+<video id="preview" width="320" height="240" autoplay muted></video>
+
+<div class="button-row">
+    <button id="startCamera">Start Recording</button>
+    <button id="sendBtn">Submit</button>
+</div>
+<!-- counter display -->
+<div id="timer">0</div>
+
+</div>
+<script>
+let stream;
+let recorder;
+let chunks = [];
+let timerInterval;
+let seconds = 0;
+const preview = document.getElementById("preview");
+const timerEl = document.getElementById("timer");
+const recBtn = document.getElementById("startCamera");
+
+recBtn.onclick = async function(){
+    try{
+        if (!stream) {
+            stream = await navigator.mediaDevices.getUserMedia({ video:true, audio:true });
+            preview.srcObject = stream;
+        }
+        // begin recording
+        chunks = [];
+        recorder = new MediaRecorder(stream);
+        recorder.ondataavailable = e => chunks.push(e.data);
+        recorder.start();
+
+        // reset and start timer
+        seconds = 0;
+        timerEl.textContent = seconds;
+        timerInterval = setInterval(() => {
+            seconds += 1;
+            timerEl.textContent = seconds;
+        }, 1000);
+
+        // stop after 30 seconds automatically
+        setTimeout(stopRecording, 30000);
+    } catch(err){
+        console.error('camera error', err);
+        alert('Could not access camera: ' + err.message);
+    }
+};
+
+function stopRecording(){
+    if (recorder && recorder.state === 'recording') {
+        recorder.stop();
+        clearInterval(timerInterval);
+        // handle recorded data here if you want to send/upload
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        // example: create URL or send via fetch
+        console.log('recording ready', blob);
+    }
+}
+
+// stop when send button clicked
+const sendBtn = document.getElementById('sendBtn');
+sendBtn.onclick = function(){
+    stopRecording();
+};
+</script>
+</body>
+</html>

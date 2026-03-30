@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citizen Dashboard</title>
+
+<style>
+
+/* ======================
+   GLOBAL
+====================== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, Arial, sans-serif;
+}
+
+body{
+    background:#f2f4f8;
+}
+
+/* ======================
+   HEADER
+====================== */
+.header{
+    background:linear-gradient(90deg,#4f46e5,#4338ca);
+    color:#fff;
+    text-align:center;
+    padding:45px 20px 30px;
+}
+
+.header h1{
+    font-size:42px;
+}
+
+.header p{
+    margin-top:8px;
+    font-size:18px;
+}
+
+/* ======================
+   FULL WIDTH BANNER SLIDER
+====================== */
+.slider-container{
+    width:100%;
+    position:relative;
+    overflow:hidden;
+}
+
+/* SLIDES */
+.slide{
+    display:none;
+    position:relative;
+    animation:fade 1.2s ease;
+}
+
+.slide img{
+    width:100%;
+    height:520px;
+    object-fit:cover;
+}
+
+/* DARK OVERLAY */
+.slide::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.45);
+}
+
+/* TEXT CONTENT */
+.slide-content{
+    position:absolute;
+    top:50%;
+    left:8%;
+    transform:translateY(-50%);
+    color:#fff;
+    max-width:600px;
+    z-index:2;
+}
+
+.slide-content h2{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.slide-content p{
+    font-size:20px;
+    line-height:1.6;
+}
+
+.active{
+    display:block;
+}
+
+/* FADE ANIMATION */
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .slide img{
+        height:300px;
+    }
+
+    .slide-content h2{
+        font-size:24px;
+    }
+
+    .slide-content p{
+        font-size:16px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<div class="header">
+    <h1>Citizen Dashboard</h1>
+    <p>Smart Digital Platform for Community Issues</p>
+</div>
+
+
+<!-- ================= CITIZEN ISSUE BANNERS ================= -->
+<div class="slider-container">
+
+    <!-- Banner 1 -->
+    <div class="slide active">
+        <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d">
+        <div class="slide-content">
+            <h2>Report Civic Problems Easily</h2>
+            <p>Raise concerns about roads, lighting, sanitation, and public safety directly from your dashboard.</p>
+        </div>
+    </div>
+
+    <!-- Banner 2 -->
+    <div class="slide">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab">
+        <div class="slide-content">
+            <h2>Cleaner Cities Together</h2>
+            <p>Help authorities maintain hygiene by reporting garbage and drainage issues instantly.</p>
+        </div>
+    </div>
+
+    <!-- Banner 3 -->
+    <div class="slide">
+        <img src="https://images.unsplash.com/photo-1529336953121-a0c2e52a7a8c">
+        <div class="slide-content">
+            <h2>Track Every Complaint</h2>
+            <p>Stay informed with real-time updates and transparent resolution tracking.</p>
+        </div>
+    </div>
+
+    <!-- Banner 4 -->
+    <div class="slide">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf">
+        <div class="slide-content">
+            <h2>Faster Government Response</h2>
+            <p>Digital workflows ensure quicker action and accountability from departments.</p>
+        </div>
+    </div>
+
+    <!-- Banner 5 -->
+    <div class="slide">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+        <div class="slide-content">
+            <h2>Building Smart Communities</h2>
+            <p>Empowering citizens and authorities to collaborate for safer neighborhoods.</p>
+        </div>
+    </div>
+
+</div>
+
+
+
+<!-- ================= SLIDER SCRIPT ================= -->
+<script>
+
+let index = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlides(){
+
+    slides.forEach(slide =>
+        slide.classList.remove("active")
+    );
+
+    index++;
+    if(index >= slides.length){
+        index = 0;
+    }
+
+    slides[index].classList.add("active");
+}
+
+/* Change banner every 7 seconds */
+setInterval(showSlides, 7000);
+
+</script>
+
+</body>
+</html>

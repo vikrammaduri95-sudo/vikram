@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+body{
+font-family: Arial;
+background:none; /* removed grey background */
+height:100vh;
+margin:0;
+/* flex not required when container uses absolute centering, but kept for fallback */
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+/* absolute centering from all sides */
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%, -50%);
+/* use flex so children (including the photo box) are centered */
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+video, canvas{
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+/* box that holds the photo; keeps fixed size and centers itself */
+.photo-box{
+    width:320px;
+    height:240px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:none; /* removed inner background line */
+    border:1px dashed #aaa;
+    border-radius:8px;
+    /* horizontal centering handled by container now */
+}
+
+button{
+margin:0 5px; /* horizontal spacing handled in row */
+padding:10px 20px;
+font-size:16px;
+cursor:pointer;
+background:#007BFF;
+color:#fff;
+border:none;
+border-radius:5px;
+transition:background .3s;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+/* container to line up buttons horizontally */
+.button-row{
+    display:flex;
+    justify-content:space-between;
+    width:320px; /* match photo-box width */
+    margin-top:10px;
+}
+
+/* row for the send button (stacked below) */
+.send-row{
+    text-align:center;
+    margin-top:10px;
+}</style>
+<body>
+    <div class="container">
+    <h2>📷 Photo Preview</h2>
+
+    <!-- hidden video used only as source for the snapshot -->
+    <video id="video" width="320" height="240" autoplay style="display:none"></video>
+
+    <div class="photo-box">
+        <canvas id="canvas" width="320" height="240"></canvas>
+    </div>
+
+    <!-- capture and send buttons side by side -->
+    <div class="button-row">
+        <button id="capture">Capture Photo</button>
+        <button id="sendPhoto">Send</button>
+    </div>
+</div>
+</body>
+
+<script>
+    const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const context = canvas.getContext("2d");
+
+let streamStarted = false;
+
+// unified capture button: start camera if needed then draw a frame
+const captureBtn = document.getElementById("capture");
+captureBtn.onclick = async function(){
+    try{
+        if (!streamStarted) {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            video.srcObject = stream;
+            streamStarted = true;
+        }
+        // draw current frame into canvas
+        context.drawImage(video, 0, 0, 320, 240);
+    } catch(err){
+        console.error('camera error', err);
+        alert('Could not access camera: ' + err.message);
+    }
+};
+</script>
+</html>
+

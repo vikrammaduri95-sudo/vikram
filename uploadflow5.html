@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Process Flow</title>
+
+<style>
+
+/* ======================
+   GLOBAL STYLES
+====================== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+    background:#f8fbff;
+    color:#000;
+}
+
+/* ======================
+   SECTION
+====================== */
+.section{
+    padding:80px 20px;
+    text-align:center;
+}
+
+.section h1{
+    font-size:44px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.section .tagline{
+    font-size:18px;
+    color:#1d4ed8;
+    margin-bottom:70px;
+}
+
+/* ======================
+   STEPS GRID
+====================== */
+.steps{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+}
+
+/* ======================
+   PROCESS CARD
+====================== */
+.process-card{
+    background:#fff;
+    padding:35px 25px;
+    border-radius:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.35s ease;
+    position:relative;
+}
+
+.process-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.15);
+}
+
+/* NUMBER BADGE */
+.badge{
+    width:65px;
+    height:65px;
+    margin:auto;
+    border-radius:50%;
+    background:#2563eb;
+    color:#fff;
+    font-size:24px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:20px;
+}
+
+/* TITLE */
+.process-card h3{
+    font-size:22px;
+    margin-bottom:12px;
+}
+
+/* PARAGRAPH */
+.process-card p{
+    font-size:15.5px;
+    line-height:1.7;
+    color:#333;
+}
+
+/* DECORATIVE LINE */
+.process-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+    background:#2563eb;
+    border-radius:14px 14px 0 0;
+}
+
+/* ======================
+   RESPONSIVE
+====================== */
+@media(max-width:600px){
+    .section h1{
+        font-size:34px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="section">
+
+<h1>How Our System Works</h1>
+<p class="tagline">
+A smooth and transparent journey designed to turn citizen concerns into real solutions.
+</p>
+
+<div class="steps">
+
+    <!-- STEP 1 -->
+    <div class="process-card">
+        <div class="badge">1</div>
+        <h3>Create Your Account</h3>
+        <p>
+            Begin by registering using your mobile number. 
+            Secure verification ensures authenticity while your 
+            personal profile helps us connect your concerns 
+            with the right support channels.
+        </p>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="process-card">
+        <div class="badge">2</div>
+        <h3>Submit Your Concern</h3>
+        <p>
+            Clearly explain the issue you are facing, choose the 
+            appropriate category, and enhance your report by 
+            uploading images or videos along with the exact location.
+        </p>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="process-card">
+        <div class="badge">3</div>
+        <h3>Monitor Progress</h3>
+        <p>
+            Every submission receives a unique reference ID, allowing 
+            you to follow updates, view actions taken, and stay informed 
+            throughout the resolution process.
+        </p>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="process-card">
+        <div class="badge">4</div>
+        <h3>Receive Resolution</h3>
+        <p>
+            Dedicated teams coordinate with responsible authorities 
+            to address the matter efficiently, keeping you notified 
+            until the issue is successfully resolved.
+        </p>
+    </div>
+
+</div>
+
+</section>
+
+</body>
+</html>

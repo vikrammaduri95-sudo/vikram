@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citizen Dashboard</title>
+
+<style>
+nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 80px;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      
+    }
+
+     nav .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+    }
+
+    nav ul li a:hover { color: var(--primary); }
+
+    </style>
+    </head>
+    <body>
+      <nav>  
+    
+    
+      <!-- Sidebar -->
+      <div class="Logo"><img src="./assets/logo.avif" alt="" width="50px"></div>
+        
+        <ul>
+          
+          <li><i class="fa-regular fa-house"></i> <a href="/home.html">Home</a></li>
+          <li><i class="fa-solid fa-file"></i> <a href="./report.html">Report Complaint</a></li>
+          <li><i class="fa-solid fa-bookmark"></i> <a href="./citizen.html"> My Complaints</a></li>
+          <li><i class="fa-solid fa-bell"></i> <a href="./citizen_notification.html">Notifications</a></li>
+          <li><i class="fa-regular fa-address-card"></i><a href="./profile.html"> Profile</a></li>
+        </ul>
+
+        <!-- <a href="#">Logout</a> -->
+     
+</nav>
+    </body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citizen Notifications</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* HEADER */
+.header{
+    background:#13422c;
+    color:white;
+    padding:18px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* CONTAINER */
+.container{
+    width:80%;
+    margin:30px auto;
+}
+
+/* CARD */
+.notification{
+    background:white;
+    padding:18px;
+    margin-bottom:15px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.3s;
+}
+
+.notification:hover{
+    transform:scale(1.02);
+}
+
+/* LEFT SIDE */
+.left{
+    display:flex;
+    align-items:center;
+}
+
+.icon{
+    font-size:28px;
+    margin-right:15px;
+}
+
+/* TEXT */
+.title{
+    font-weight:bold;
+    color:#13422c;
+}
+
+.message{
+    font-size:14px;
+    color:#555;
+}
+
+/* STATUS BADGE */
+.status{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+    color:white;
+}
+
+.pending{
+    background:#f39c12;
+}
+
+.progress{
+    background:#3498db;
+}
+
+.resolved{
+    background:#2ecc71;
+}
+
+/* TIME */
+.time{
+    font-size:12px;
+    color:#888;
+    margin-top:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+📢 Citizen Notifications
+</div>
+
+<div class="container">
+
+    <div class="notification">
+        <div class="left">
+            <div class="icon">🗑️</div>
+            <div>
+                <div class="title">Garbage Complaint Submitted</div>
+                <div class="message">Your complaint has been successfully registered.</div>
+                <div class="time">Today - 10:30 AM</div>
+            </div>
+        </div>
+        <div class="status pending">Pending</div>
+    </div>
+
+    <div class="notification">
+        <div class="left">
+            <div class="icon">💡</div>
+            <div>
+                <div class="title">Streetlight Issue Assigned</div>
+                <div class="message">Your complaint is assigned to Electricity Department.</div>
+                <div class="time">Yesterday - 4:20 PM</div>
+            </div>
+        </div>
+        <div class="status progress">In Progress</div>
+    </div>
+
+    <div class="notification">
+        <div class="left">
+            <div class="icon">🚧</div>
+            <div>
+                <div class="title">Road Damage Resolved</div>
+                <div class="message">The reported road issue has been fixed successfully.</div>
+                <div class="time">2 Days Ago</div>
+            </div>
+        </div>
+        <div class="status resolved">Resolved</div>
+    </div>
+
+    <div class="notification">
+        <div class="left">
+            <div class="icon">☠️</div>
+            <div>
+                <div class="title">Dead Animal Removal Completed</div>
+                <div class="message">Municipal team has cleared the reported location.</div>
+                <div class="time">3 Days Ago</div>
+            </div>
+        </div>
+        <div class="status resolved">Resolved</div>
+    </div>
+
+</div>
+
+</body>
+</html>

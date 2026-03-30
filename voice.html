@@ -1,0 +1,104 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        font-family: Arial;
+        background: #f0f0f0; /* changed to light grey */
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    .container {
+        background:white;
+        padding:30px;
+        border-radius:15px;
+        width:800px; /* further increased */
+        max-width:90vw;
+        text-align:center;
+        box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    textarea {
+        width:100%;
+        height:120px;
+        padding:10px;
+        font-size:18px;
+        border-radius:8px;
+        border:1px solid #ccc;
+    }
+
+    button {
+        margin-top:15px;
+        padding:12px 20px;
+        font-size:16px;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+        background:#28a745;
+        color:white;
+    }
+
+/* horizontal button row */
+.button-row{
+    display:flex;
+    justify-content:space-between; /* push send button to right */
+    gap:10px;
+    margin-top:15px;
+    width:100%;
+    max-width:300px;
+}
+
+/* send button different color */
+#sendBtn{
+    background:#007BFF;
+}
+#sendBtn:hover{
+    background:#0056b3;
+}
+
+/* hover effect for speak button */
+#startBtn:hover{
+    background:#218838; /* darker green */
+}
+</style>
+<body>
+     <div class="container">
+
+<h2>🎤 Speech to Text (English)</h2>
+
+<textarea id="textBox" placeholder="Your words will appear here..."></textarea>
+
+<br>
+
+<div class="button-row">
+    <button id="startBtn">🎤 Speak</button>
+    <button id="sendBtn">Submit</button>
+</div>
+
+</div>
+</body>
+<script>
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = "en-US";   // English language
+
+    document.getElementById("startBtn").onclick = function(){
+        recognition.start();
+    }
+
+    recognition.onresult = function(event){
+        let speech = event.results[0][0].transcript;
+        document.getElementById("textBox").value = speech;
+    }
+</script>
+</html>

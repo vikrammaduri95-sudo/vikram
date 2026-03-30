@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Village Grievance Redressal</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        background: #f8f6f1; /* soft rural paper tone */
+        color: #2e2e2e;
+    }
+
+    .container {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .container h2 {
+        font-size: 24px;
+        margin-bottom: 60px;
+        font-weight: normal;
+        color: #3f5d3a; /* deep village green */
+    }
+
+    /* ICON SECTION */
+    .icons {
+        display: flex;
+        justify-content: center;
+        gap: 45px;
+        flex-wrap: wrap;
+    }
+
+    .icon-box {
+        text-align: center;
+        width: 170px;
+    }
+
+    .icon {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: #e3eadf; /* light green soil tone */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 62px;
+        margin: auto;
+        cursor: pointer;
+        transition: 0.3s;
+        overflow: hidden;
+        border: 3px solid #8fa97c;
+    }
+
+    .icon:hover {
+        background: #d6e1cf;
+        transform: scale(1.06);
+    }
+
+    /* LOCATION ICON FULL CIRCLE */
+    .location-icon {
+        background: none;
+        border: none;
+    }
+
+    .location-icon svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .icon-text {
+        margin-top: 14px;
+        font-size: 15px;
+        font-weight: bold;
+        color: #5a3e2b; /* soil brown */
+    }
+
+    /* DESCRIPTION */
+    .content-text {
+        margin-top: 55px;
+    }
+
+    .content-text h3 {
+        font-size: 22px;
+        margin-bottom: 15px;
+        color: #3f5d3a;
+    }
+
+    .content-text p {
+        max-width: 720px;
+        margin: auto;
+        color: #4b4b4b;
+        line-height: 1.7;
+        font-size: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>A transparent and accountable system of grievance redressal</h2>
+
+    <div class="icons">
+
+        <div class="icon-box">
+            <div class="icon">📷</div>
+            <div class="icon-text">Take Photo</div>
+        </div>
+
+        <div class="icon-box">
+            <div class="icon">🎥</div>
+            <div class="icon-text">Record Video</div>
+        </div>
+
+        <div class="icon-box">
+            <div class="icon">🎙️</div>
+            <div class="icon-text">Record Voice</div>
+        </div>
+
+        <div class="icon-box">
+            <div class="icon location-icon">
+                <!-- Rural-style location SVG -->
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="locGrad" cx="50%" cy="40%" r="60%">
+                            <stop offset="0%" stop-color="#6ab04c"/>
+                            <stop offset="100%" stop-color="#3f7d20"/>
+                        </radialGradient>
+                    </defs>
+                    <circle cx="100" cy="100" r="100" fill="#e9f3e2"/>
+                    <path d="M100 38
+                             C72 38 50 60 50 88
+                             C50 120 100 168 100 168
+                             C100 168 150 120 150 88
+                             C150 60 128 38 100 38 Z"
+                          fill="url(#locGrad)"/>
+                    <circle cx="100" cy="88" r="16" fill="#ffffff"/>
+                </svg>
+            </div>
+            <div class="icon-text">Select Location</div>
+        </div>
+
+        <div class="icon-box">
+            <div class="icon">📝</div>
+            <div class="icon-text">Write Complaint</div>
+        </div>
+
+    </div>
+
+    <div class="content-text">
+        <h3>Locate the complaint with ease</h3>
+        <p>
+            Villagers can report issues using photo, video, voice, text, and exact location.
+            Accurate geo-location helps authorities understand ground realities and resolve
+            village problems faster.
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
